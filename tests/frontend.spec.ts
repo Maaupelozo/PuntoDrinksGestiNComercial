@@ -395,7 +395,7 @@ test('login errors and recovery request appear in the UI', async ({ page }) => {
   await mockApi(page, false)
   await page.goto('/ingresar')
   await expect(page.getByRole('heading', { name: 'Iniciá sesión' })).toBeVisible()
-  await expect(page.getByRole('img', { name: /Punto Drinks: capibara/ })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Punto Drinks: capibara y bebidas' })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
   await page.getByLabel('Correo electrónico').fill('dueno@puntodrinks.com')
   await page.getByLabel('Contraseña', { exact: true }).fill('incorrect')

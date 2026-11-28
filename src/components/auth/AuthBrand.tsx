@@ -1,7 +1,7 @@
-import logo from '../../assets/punto-drinks-logo.png'
+import banner from '../../assets/punto-drinks-banner.png'
 
 export function AuthBrand() {
   return <div className="auth-brand">
-    <img src={logo} alt="Punto Drinks: capibara con botellas de vodka" width="1280" height="1280"/>
+    <img src={banner} alt="Punto Drinks: capibara y bebidas" width="1899" height="828"/>
   </div>
 }
