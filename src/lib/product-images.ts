@@ -42,3 +42,35 @@ export function productImageUrl(name: string): string | undefined {
   const file = imagesByName.get(normalizeName(name))
   return file ? `${import.meta.env.BASE_URL}products/${file}` : undefined
 }
+
+// Presentation-only crops for combo compositions: x, y, width, height,
+// original width and height in pixels. The source files stay intact.
+const comboFrames: Record<string, [number, number, number, number, number, number]> = {
+  'absolut-raspberry.jpg': [105, 20, 195, 560, 409, 600],
+  'absolut-wildberry.jpg': [182, 28, 195, 510, 560, 560],
+  'fernet-branca-750.jpg': [107, 60, 118, 440, 560, 560],
+  'monster-blanca.jpg': [0, 0, 253, 600, 261, 600],
+  'monster-durazno.jpg': [171, 0, 253, 597, 600, 600],
+  'sernova.jpg': [236, 14, 135, 580, 600, 600],
+  'skyy-cosmic.jpg': [238, 50, 140, 540, 600, 600],
+  'skyy-raspberry.jpg': [217, 28, 131, 506, 560, 560],
+  'smirnoff.jpg': [125, 12, 160, 575, 600, 600],
+  'smirnoff-frambuesa.jpg': [110, 7, 130, 486, 500, 500],
+  'smirnoff-sandia.jpg': [70, 0, 190, 590, 600, 600],
+  'colon-durazno.jpg': [85, 12, 155, 565, 600, 600],
+  'colon-frutos-rojos.jpg': [405, 102, 194, 795, 1000, 1000],
+  'coca-cola-reference.jpg': [472, 72, 244, 854, 1200, 1000],
+  'sprite-reference.jpg': [58, 2, 47, 144, 162, 148],
+  'speed-reference.png': [98, 59, 81, 180, 280, 280],
+  'heredero-tonica.jpg': [258, 84, 609, 1056, 1181, 1181],
+  'aquarius-pera.jpg': [231, 11, 300, 980, 1000, 1000],
+  'aquarius-pomelo-rosado.jpg': [464, 20, 586, 1955, 2000, 2000],
+  'baggio-multifruta.jpg': [52, 10, 44, 128, 150, 150],
+  'cepita-durazno.png': [191, 15, 260, 612, 640, 640],
+}
+
+export function comboImageFrame(name: string) {
+  const file = imagesByName.get(normalizeName(name))
+  if (!file || !comboFrames[file]) return undefined
+  return { bounds: comboFrames[file], silhouette: file === 'skyy-cosmic.jpg' }
+}
