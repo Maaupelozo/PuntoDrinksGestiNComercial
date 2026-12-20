@@ -25,6 +25,11 @@ export const productImages: ProductImage[] = [
   { names: ['Sprite 1,5 L', 'Sprite 2,25 L'], file: 'sprite-reference.jpg', source: 'https://tiendadelidrinkschaco.com/images/products/1760648698sprite.jpg', note: 'Foto de 1,5 L utilizada como referencia visual también para 2,25 L.' },
   { names: ['Speed 500ml'], file: 'speed-reference.png', source: 'https://tiendadelidrinkschaco.com/images/products/1604571352speed%20473.png', note: 'La ficha dice 500 ml; su foto muestra 473 ml. Referencia visual.' },
   { names: ['Heredero + tonica'], file: 'heredero-tonica.jpg', source: 'https://tiendadelidrinkschaco.com/images/products/176505852890772af9-e06e-46aa-8522-2d9eb148c23e.jpg' },
+  { names: ['Aquarius Pera'], file: 'aquarius-pera.jpg', source: 'https://carrefourar.vtexassets.com/arquivos/ids/332328/7790895003295_E01.jpg?v=638211437920170000' },
+  { names: ['Aquarius Pomelo Rosado'], file: 'aquarius-pomelo-rosado.jpg', source: 'https://carrefourar.vtexassets.com/arquivos/ids/693096/7790895004971_E01.jpg?v=638918113892070000' },
+  { names: ['Baggio 1 L', 'Baggio Multifruta 1 L'], file: 'baggio-multifruta.jpg', source: 'https://elabastecedorar.vtexassets.com/arquivos/ids/155943-150-auto?aspect=true&height=auto&v=638820422259500000&width=150', note: 'Sabor multifruta confirmado por el usuario.' },
+  { names: ['Cepita Durazno'], file: 'cepita-durazno.png', source: 'https://acdn.mitiendanube.com/stores/861/458/products/cepita-duraz-7a6465c4cf425147b717147553791877-640-0.png' },
+  { names: ['Vino Colón Frutos Rojos'], file: 'colon-frutos-rojos.jpg', source: 'https://jumboargentina.vteximg.com.br/arquivos/ids/918738/7790168904663.jpg?v=639172388620230000' },
 ]
 
 const normalizeName = (name: string) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
