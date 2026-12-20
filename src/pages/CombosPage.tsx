@@ -8,6 +8,7 @@ import { Button } from '../components/ui/Button'
 import { LoadingRows } from '../components/ui/LoadingRows'
 import { StatusMessage } from '../components/ui/StatusMessage'
 import { ComboForm } from '../components/sales/ComboForm'
+import { ComboPic } from '../components/ui/ComboPic'
 import { useSales } from '../context/SalesContext'
 import { useInventory } from '../context/InventoryContext'
 import { saveCombo, setComboActive } from '../services/sales'
@@ -73,7 +74,7 @@ export function CombosPage() {
         const costPending = items.some(item => Number(products.find(product => product.id === item.product_id)?.unit_cost ?? 0) <= 0)
         const available = comboAvailability(items, products)
         return <div className="data-row" key={combo.id}>
-          <span><button className="product-name" onClick={() => setDialog({ kind: 'details', combo })}>{combo.name}</button></span>
+          <span className="combo-name-cell"><ComboPic name={combo.name} items={items} products={products}/><button className="product-name" onClick={() => setDialog({ kind: 'details', combo })}>{combo.name}</button></span>
           <span>{describe(combo)}</span><span>{available ? `${available} combos` : 'Sin stock'}</span>
           <strong>{money(combo.sale_price)}</strong><span>{costPending ? 'Costo y ganancia pendientes' : `${money(cost)} / ${money(combo.sale_price - cost)} (${comboMargin(combo.sale_price, cost)}%)`}</span>
           <span><Badge type={combo.is_active ? 'success' : 'neutral'}>{combo.is_active ? 'Activo' : 'Inactivo'}</Badge></span>
@@ -82,7 +83,7 @@ export function CombosPage() {
     {dialog && <Modal title={dialog.kind === 'create' ? 'Crear combo' : dialog.kind === 'edit' ? 'Editar combo' : dialog.combo.name} onClose={() => setDialog(null)}>
       {dialog.kind === 'create' && <ComboForm products={products} onSave={save} onCancel={() => setDialog(null)}/>}
       {dialog.kind === 'edit' && <ComboForm combo={dialog.combo} items={comboItems.filter(item => item.combo_id === dialog.combo.id)} products={products} onSave={save} onCancel={() => setDialog(null)}/>}
-      {dialog.kind === 'details' && <><div className="detail-grid">
+      {dialog.kind === 'details' && <><div className="combo-detail-picture"><ComboPic name={dialog.combo.name} items={comboItems.filter(item => item.combo_id === dialog.combo.id)} products={products} large/></div><div className="detail-grid">
         <div><span>Descripción</span><b>{dialog.combo.description ?? 'Sin descripción'}</b></div>
         <div><span>Estado</span><b>{dialog.combo.is_active ? 'Activo' : 'Inactivo'}</b></div>
         <div><span>Precio promocional</span><b>{money(dialog.combo.sale_price)}</b></div>

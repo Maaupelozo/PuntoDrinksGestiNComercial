@@ -4,6 +4,7 @@ import { Button } from '../components/ui/Button'
 import { Icon } from '../components/ui/Icon'
 import { Search } from '../components/ui/Search'
 import { ProductPic } from '../components/ui/ProductPic'
+import { ComboPic } from '../components/ui/ComboPic'
 import { PanelTitle } from '../components/ui/PanelTitle'
 import { MiniStats } from '../components/ui/MiniStats'
 import { Badge } from '../components/ui/Badge'
@@ -164,8 +165,8 @@ export function SalesPage() {
               const lines = comboItems.filter(item => item.combo_id === combo.id)
               const available = comboAvailability(lines, products)
               const costPending = missingCost({ kind: 'combo', id: combo.id, quantity: 1 })
-              return <button className="product-card" key={combo.id} disabled={!available || costPending} onClick={() => add('combo', combo.id)}>
-                <ProductPic product={combo}/><div><b>{combo.name}</b><small>{lines.map(item => `${item.quantity}× ${products.find(product => product.id === item.product_id)?.name ?? 'Producto'}`).join(' · ')}</small><strong>{money(combo.sale_price)}</strong><span>{costPending ? 'Costo pendiente' : available ? `${available} combos disponibles` : 'Sin stock'}</span></div><i><Icon name="plus" size={16}/></i>
+              return <button className="product-card combo-product-card" key={combo.id} disabled={!available || costPending} onClick={() => add('combo', combo.id)}>
+                <ComboPic name={combo.name} items={lines} products={products}/><div><b>{combo.name}</b><small>{lines.map(item => `${item.quantity}× ${products.find(product => product.id === item.product_id)?.name ?? 'Producto'}`).join(' · ')}</small><strong>{money(combo.sale_price)}</strong><span>{costPending ? 'Costo pendiente' : available ? `${available} combos disponibles` : 'Sin stock'}</span></div><i><Icon name="plus" size={16}/></i>
               </button>
             })}
           {!currentProducts.length && !currentCombos.length && <div className="empty-state">No hay productos ni combos activos. Agregá productos desde Stock.</div>}
@@ -173,7 +174,7 @@ export function SalesPage() {
       </section>
       <aside id="sales-checkout" className="panel checkout"><PanelTitle title="Resumen de venta" subtitle={`${cart.reduce((sum, line) => sum + line.quantity, 0)} artículos`}/>
         <div className="cart-lines">{cart.length ? cart.map(line => <div className="cart-line" key={`${line.kind}:${line.id}`}>
-          <ProductPic product={{ name: lineName(line) }}/><div><b>{lineName(line)}</b><small>{money(linePrice(line))} c/u · {line.kind === 'combo' ? 'Combo' : 'Producto'}</small>
+          {line.kind === 'combo' ? <ComboPic name={lineName(line)} items={comboItems.filter(item => item.combo_id === line.id)} products={products}/> : <ProductPic product={{ name: lineName(line) }}/>}<div><b>{lineName(line)}</b><small>{money(linePrice(line))} c/u · {line.kind === 'combo' ? 'Combo' : 'Producto'}</small>
             <div className="stepper"><button aria-label={`Disminuir ${lineName(line)}`} onClick={() => changeCart(cart.map(value => value === line ? { ...value, quantity: Math.max(1, value.quantity - 1) } : value))}>−</button><span>{line.quantity}</span><button aria-label={`Aumentar ${lineName(line)}`} onClick={() => add(line.kind, line.id)}>+</button></div>
           </div><strong>{money(linePrice(line) * line.quantity)}</strong><button className="cart-remove" aria-label={`Quitar ${lineName(line)}`} onClick={() => changeCart(cart.filter(value => value !== line))}>×</button>
         </div>) : <div className="empty-state">Seleccioná un producto o combo para comenzar.</div>}</div>

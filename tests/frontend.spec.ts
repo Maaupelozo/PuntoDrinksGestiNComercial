@@ -594,6 +594,30 @@ test('matching product photos load in stock and sales, with initials if a photo 
   await expect(product).toBeEnabled()
 })
 
+test('combo photos follow component products and quantities in catalog, cart and details', async ({ page }) => {
+  const state = await mockApi(page)
+  state.products[0].name = 'Absolut raspberry'
+  state.products[1].name = 'Speed 500ml'
+  state.products[1].stock_quantity = 24
+  state.combos.push({ id: 'photo-combo', name: 'Promo Absolut', sale_price: 20000, is_active: true, created_at: now, updated_at: now })
+  state.comboItems.push({ id: 'photo-item-1', combo_id: 'photo-combo', product_id: state.products[0].id, quantity: 1 },
+    { id: 'photo-item-2', combo_id: 'photo-combo', product_id: state.products[1].id, quantity: 6 })
+  await page.goto('/ventas')
+  await page.getByLabel('Filtrar catálogo').selectOption('combos')
+  const card = page.locator('.product-card').filter({ hasText: 'Promo Absolut' })
+  await expect(card.locator('.combo-pic img')).toHaveCount(2)
+  await expect(card.locator('.combo-pic-quantity').last()).toHaveText('×6')
+  expect(await card.locator('.combo-pic img').evaluateAll(images => images.every(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0))).toBe(true)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
+  await card.click()
+  await expect(page.locator('.cart-line .combo-pic img')).toHaveCount(2)
+  await navigate(page, 'Combos y promociones')
+  await expect(page.locator('.combo-table .combo-pic img')).toHaveCount(2)
+  await page.getByRole('button', { name: 'Promo Absolut', exact: true }).click()
+  await expect(page.locator('.combo-pic-large img')).toHaveCount(2)
+  await expect(page.locator('.combo-pic-large .combo-pic-quantity').last()).toHaveText('×6')
+})
+
 test('stock quantity can be corrected directly without creating a purchase', async ({ page }) => {
   const state = await mockApi(page)
   await page.goto('/stock')
