@@ -2,10 +2,12 @@ type ProductImage = {
   names: string[]
   file: string
   source: string
+  note?: string
 }
 
-// Explicit matches only: similar names can refer to a different flavor or size.
-// Originals downloaded from the public Argenwines catalog; served locally.
+// Explicit name matches. Size substitutions authorized as visual references
+// are recorded below; photos never change product names or inventory data.
+// Originals from public catalogs are served locally.
 export const productImages: ProductImage[] = [
   { names: ['Absolut raspberry', 'Absolut Raspberri'], file: 'absolut-raspberry.jpg', source: 'https://argenwines.shop/img/mro74samiiyuh.jpg?v=mvwmncaw' },
   { names: ['Absolut wild', 'Absolut Wildberry'], file: 'absolut-wildberry.jpg', source: 'https://argenwines.shop/img/mr4b9b3p1gaaw.jpg?v=mvwmnbns' },
@@ -19,6 +21,10 @@ export const productImages: ProductImage[] = [
   { names: ['Smirnoff Frambuesa', 'Smirnoff Raspberry'], file: 'smirnoff-frambuesa.jpg', source: 'https://argenwines.shop/img/mqsp0s59e7t6b.jpg?v=mvwmnbg5' },
   { names: ['Smirnoff Sandía', 'Smirnoff Watermelon'], file: 'smirnoff-sandia.jpg', source: 'https://argenwines.shop/img/mqsp0s5d5ucpy.jpg?v=mvwmnbgw' },
   { names: ['Vino Colón Durazno'], file: 'colon-durazno.jpg', source: 'https://argenwines.shop/img/mwzprzw82ts7u.jpg?v=mwzps03u' },
+  { names: ['Coca-Cola 2,25 L', 'Coca-Cola 1,5 L'], file: 'coca-cola-reference.jpg', source: 'https://tiendadelidrinkschaco.com/images/products/1652195918Coca-Cola-litro-descartable.jpg', note: 'Foto de 1,5 L utilizada como referencia visual también para 2,25 L.' },
+  { names: ['Sprite 1,5 L', 'Sprite 2,25 L'], file: 'sprite-reference.jpg', source: 'https://tiendadelidrinkschaco.com/images/products/1760648698sprite.jpg', note: 'Foto de 1,5 L utilizada como referencia visual también para 2,25 L.' },
+  { names: ['Speed 500ml'], file: 'speed-reference.png', source: 'https://tiendadelidrinkschaco.com/images/products/1604571352speed%20473.png', note: 'La ficha dice 500 ml; su foto muestra 473 ml. Referencia visual.' },
+  { names: ['Heredero + tonica'], file: 'heredero-tonica.jpg', source: 'https://tiendadelidrinkschaco.com/images/products/176505852890772af9-e06e-46aa-8522-2d9eb148c23e.jpg' },
 ]
 
 const normalizeName = (name: string) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
