@@ -578,6 +578,22 @@ test('backend errors are shown without losing the page', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('Control de stock')
 })
 
+test('matching product photos load in stock and sales, with initials if a photo fails', async ({ page }) => {
+  const state = await mockApi(page)
+  state.products[0].name = 'SKYY Cosmic'
+  await page.goto('/stock')
+  const photo = page.locator('.product-pic img').first()
+  await expect(photo).toBeVisible()
+  expect(await photo.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+  await navigate(page, 'Ventas')
+  await expect(page.locator('.product-card .product-pic img')).toBeVisible()
+  await page.route('**/products/skyy-cosmic.jpg', route => route.abort())
+  await page.reload()
+  const product = page.locator('.product-card').filter({ hasText: 'SKYY Cosmic' })
+  await expect(product.locator('.product-pic')).toHaveText('SC')
+  await expect(product).toBeEnabled()
+})
+
 test('stock quantity can be corrected directly without creating a purchase', async ({ page }) => {
   const state = await mockApi(page)
   await page.goto('/stock')
